@@ -31,6 +31,8 @@ async function bootstrap() {
     allowedHeaders: ['Content-Type', 'Authorization', 'x-refresh-token'],
   });
 
+  app.setGlobalPrefix('api');
+
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();

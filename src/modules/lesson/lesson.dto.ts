@@ -1,4 +1,10 @@
-import { IsNotEmpty, IsString, IsUUID } from 'class-validator';
+import {
+  IsBoolean,
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  IsUUID,
+} from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class CreateLessonDto {
@@ -17,4 +23,38 @@ export class CreateLessonDto {
   @IsNotEmpty()
   @IsString()
   title: string;
+}
+
+export class StreakDto {
+  @IsNotEmpty()
+  @IsNumber()
+  current: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  longest: number;
+}
+
+export class SubmitAttemptResponseDto {
+  @IsNotEmpty()
+  @IsNumber()
+  correctCount: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  earnedXp: number;
+
+  @IsNotEmpty()
+  @IsBoolean()
+  totalExp: number;
+
+  @IsNotEmpty()
+  @IsNumber()
+  streak: StreakDto;
+}
+
+export class SubmitAttemptRequestDto {
+  @IsNotEmpty()
+  @IsString()
+  lessonAttemptId: string;
 }

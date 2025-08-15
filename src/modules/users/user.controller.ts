@@ -1,17 +1,17 @@
-import { Controller, Get, Param } from '@nestjs/common';
+import { Controller, Get, Headers } from '@nestjs/common';
 import { UserService } from './user.service';
 import { User } from './user.entity';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
-@Controller('users')
-@ApiTags('users')
+@Controller('profile')
+@ApiTags('profile')
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Get(':id')
-  @ApiOperation({ summary: 'Get user by id' })
-  @ApiResponse({ status: 200, description: 'Return user by id', type: User })
-  async findById(@Param('id') id: string): Promise<User> {
-    return this.userService.findById(id);
+  @Get('')
+  @ApiOperation({ summary: 'Get user profile' })
+  @ApiResponse({ status: 200, description: 'Return user profile', type: User })
+  async findById(@Headers('User-Id') userId: string): Promise<User> {
+    return this.userService.findById(userId);
   }
 }
