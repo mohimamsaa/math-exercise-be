@@ -1,0 +1,4 @@
+export enum PROBLEM_TYPE {
+  MULTIPLE_CHOICE = 'MC',
+  FILL_IN_THE_BLANK = 'FIB',
+}
