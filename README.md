@@ -25,6 +25,12 @@ yarn install
 yarn typeorm:seed
 ```
 
+3. Add port to .env, the default port to run is 3000
+
+```bash
+PORT=
+```
+
 3. Run command for compile and start project
 
 yarn start:dev
