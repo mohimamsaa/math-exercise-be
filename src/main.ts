@@ -28,7 +28,7 @@ async function bootstrap() {
   app.enableCors({
     origin: '*',
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'x-refresh-token'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'user-id'],
   });
 
   app.setGlobalPrefix('api');

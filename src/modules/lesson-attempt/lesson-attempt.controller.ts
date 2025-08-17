@@ -1,4 +1,4 @@
-import { Body, Controller, Headers, Post } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Param, Post } from '@nestjs/common';
 import { LessonAttemptService } from './lesson-attempt.service';
 import { LessonAttempt } from './lesson-attempt.entity';
 import { StartLessonAttemptDto } from './lesson-attempt.dto';
@@ -19,6 +19,23 @@ export class LessonAttemptController {
     @Headers('User-Id') userId: string,
     @Body() startLessonAttemptDto: StartLessonAttemptDto,
   ): Promise<LessonAttempt> {
-    return this.lessonAttemptService.createLessonAttempt(userId, startLessonAttemptDto);
+    return this.lessonAttemptService.createLessonAttempt(
+      userId,
+      startLessonAttemptDto,
+    );
+  }
+
+  @Get('/:lessonId')
+  @ApiOperation({ summary: 'Get lesson attempt by lesson ID' })
+  @ApiResponse({
+    status: 200,
+    description: 'Lesson attempt retrieved successfully',
+    type: LessonAttempt,
+  })
+  async getLessonAttemptByLessonId(
+    @Headers('User-Id') userId: string,
+    @Param('lessonId') lessonId: string,
+  ): Promise<LessonAttempt> {
+    return this.lessonAttemptService.findByUserIdAndLessonId(userId, lessonId);
   }
 }

@@ -1,17 +1,22 @@
-import { Entity, Column, ManyToOne } from 'typeorm';
+import { Entity, Column, ManyToOne, OneToMany } from 'typeorm';
 import { BaseEntity } from 'src/shared/model/base.entity';
 import { Lesson } from '../lesson/lesson.entity';
 import { User } from '../users/user.entity';
+import { Submission } from '../submission/submission.entity';
 
 @Entity({ name: 'lesson_attempts' })
 export class LessonAttempt extends BaseEntity {
-  @ManyToOne(() => Lesson, (lesson) => lesson.id)
+  @ManyToOne(() => Lesson, (lesson) => lesson.id, {
+    eager: false,
+  })
   lesson: Lesson;
 
   @Column()
   lessonId: string;
 
-  @ManyToOne(() => User, (user) => user.id)
+  @ManyToOne(() => User, (user) => user.id, {
+    eager: false,
+  })
   user: User;
 
   @Column()
@@ -50,4 +55,9 @@ export class LessonAttempt extends BaseEntity {
     nullable: true,
   })
   completedAt: Date;
+
+  @OneToMany(() => Submission, (submission) => submission.lessonAttempt, {
+    eager: false,
+  })
+  submissions: Submission[];
 }

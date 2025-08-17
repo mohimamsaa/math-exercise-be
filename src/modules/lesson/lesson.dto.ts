@@ -51,6 +51,14 @@ export class SubmitAttemptResponseDto {
   @IsNotEmpty()
   @IsNumber()
   streak: StreakDto;
+
+  @IsNotEmpty()
+  @IsNumber()
+  isUpdatedStreak: boolean;
+
+  @IsNotEmpty()
+  @IsNumber()
+  isUpdatedLongestStreak: boolean;
 }
 
 export class SubmitAttemptRequestDto {

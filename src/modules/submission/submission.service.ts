@@ -48,7 +48,7 @@ export class SubmissionService {
     }
 
     submission.isCorrect = isCorrect;
-    submission.xp_earned = isCorrect ? 10 : 0;
+    submission.xpEarned = isCorrect ? 10 : 0;
     submission.answer = payload.answer;
 
     return this.submissionRepository.save(submission);

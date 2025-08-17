@@ -24,5 +24,5 @@ export class Submission extends BaseEntity {
   isCorrect: boolean;
 
   @Column()
-  xp_earned: number;
+  xpEarned: number;
 }

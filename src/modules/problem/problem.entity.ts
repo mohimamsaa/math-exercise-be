@@ -17,7 +17,9 @@ export class Problem extends BaseEntity {
   })
   answer: string;
 
-  @ManyToOne(() => Lesson, (lesson) => lesson.id)
+  @ManyToOne(() => Lesson, (lesson) => lesson.id, {
+    eager: false,
+  })
   lesson: Lesson;
 
   @Column()

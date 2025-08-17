@@ -19,10 +19,33 @@ export class LessonAttemptService {
     });
   }
 
+  async findByUserIdAndLessonId(
+    userId: string,
+    lessonId: string,
+  ): Promise<LessonAttempt> {
+    return this.lessonAttemptRepository.findOne({
+      where: { userId, lessonId },
+      relations: ['submissions', 'lesson'],
+    });
+  }
+
   async createLessonAttempt(
     userId: string,
     startLessonAttemptDto: StartLessonAttemptDto,
   ): Promise<LessonAttempt> {
+    const existingLessonAttempt = await this.lessonAttemptRepository.findOne({
+      where: {
+        userId,
+        lessonId: startLessonAttemptDto.lessonId,
+      },
+    });
+
+    console.log(existingLessonAttempt)
+    
+    if (existingLessonAttempt) {
+      return existingLessonAttempt;
+    }
+
     const lessonAttempt = new LessonAttempt();
     lessonAttempt.userId = userId;
     lessonAttempt.lessonId = startLessonAttemptDto.lessonId;
