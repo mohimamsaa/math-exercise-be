@@ -19,19 +19,25 @@ DATABASE_NAME=
 yarn install
 ```
 
-2. Run seed command to input data
+2. Run migration command to migrate db
+
+```bash
+yarn typerm:run
+```
+
+3. Run seed command to input data
 
 ```bash
 yarn typeorm:seed
 ```
 
-3. Add port to .env, the default port to run is 3000
+4. Add port to .env, the default port to run is 3000
 
 ```bash
 PORT=
 ```
 
-3. Run command for compile and start project
+5. Run command for compile and start project
 
 yarn start:dev
 
